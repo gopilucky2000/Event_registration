@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # 1. PHP Application Service (The web server)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event_portal_app
+    ports:
+      - "80:80"  # Map host port 80 to container port 80
+    volumes:
+      # Mount the 'app' directory into the container's web root
+      - ./app:/var/www/html
+    environment:
+      # Database connection details passed to PHP's getenv()
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=event_db
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+    depends_on:
+      - db # Ensure the database starts before the application
+
+  # 2. MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: event_portal_db
+    environment:
+      # Database access configuration
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=event_db
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+    volumes:
+      # Persist database data on the host machine
+      - dbdata:/var/lib/mysql
+
+# Define Docker Volumes
+volumes:
+  dbdata:
