@@ -27,4 +27,4 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 INSERT INTO admins (username, password_hash)
-VALUES ('admin', '$2y$10$PrBvAcRsd/zA0iwEmmGwMOXFRAvQ0TOH.9ijnzHJGum812dd9DG26');
+VALUES ('admin', '$2y$10$5oxSjNHRW9p5IWImgIOdyefpd6GN8JCwChVGb8Dh9VI3Q0opPvJi6');
